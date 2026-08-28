@@ -1,0 +1,61 @@
+sample_rate_hz: 20.0
+samples_per_hour: 512
+expected_hours: 14
+expected_sensors: 7
+
+split:
+  train_fraction: 0.60
+  validation_fraction: 0.20
+  test_fraction: 0.20
+  group_by: hour
+  stratified: true
+  seed: 20260825
+
+cwt:
+  target_length: 512
+  n_scales: 12
+  output_width: 16
+  wavelet: cmor1.5-1.0
+  upper_nyquist_fraction: 0.8
+  quantile_low: 0.01
+  quantile_high: 0.99
+  cache: true
+
+cwt_three_channel:
+  output_width: 16
+  scales_per_channel: 8
+  wavelet: cmor1.5-1.0
+  quantile_low: 0.01
+  quantile_high: 0.99
+  cache: true
+  channels:
+    - name: low
+      frequency_hz: [0.04, 0.2]
+      target_length: 64
+    - name: mid
+      frequency_hz: [0.2, 1.0]
+      target_length: 128
+    - name: high
+      frequency_hz: [1.0, 4.0]
+      target_length: 256
+
+bam:
+  branch_embedding_dim: 8
+  fusion_embedding_dim: 16
+  trend_embedding_dim: 8
+  trend_length: 64
+  batch_size: 16
+  epochs: 2
+  patience: 1
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  dropout: 0.1
+  label_smoothing: 0.05
+  gradient_clip_norm: 5.0
+  warmup_epochs: 1
+  class_weight_min: 0.5
+  class_weight_max: 3.0
+  num_workers: 0
+
+hard_timeout_hours: 1
+stall_minutes: 5

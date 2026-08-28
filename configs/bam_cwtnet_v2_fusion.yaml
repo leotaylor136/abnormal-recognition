@@ -1,0 +1,98 @@
+sample_rate_hz: 20.0
+samples_per_hour: 72000
+expected_hours: 744
+expected_sensors: 38
+
+split:
+  train_fraction: 0.60
+  validation_fraction: 0.20
+  test_fraction: 0.20
+  group_by: hour
+  stratified: true
+  seed: 20260826
+
+cwt:
+  target_length: 8192
+  n_scales: 48
+  output_width: 256
+  wavelet: cmor1.5-1.0
+  upper_nyquist_fraction: 0.8
+  quantile_low: 0.01
+  quantile_high: 0.99
+  cache: true
+
+cwt_three_channel:
+  output_width: 256
+  scales_per_channel: 16
+  wavelet: cmor1.5-1.0
+  quantile_low: 0.01
+  quantile_high: 0.99
+  cache: true
+  channels:
+    - name: low
+      frequency_hz: [0.00027778, 0.1]
+      target_length: 8192
+    - name: mid
+      frequency_hz: [0.1, 1.0]
+      target_length: 9000
+    - name: high
+      frequency_hz: [1.0, 4.0]
+      target_length: 36000
+
+bam:
+  branch_embedding_dim: 64
+  fusion_embedding_dim: 128
+  trend_embedding_dim: 32
+  trend_length: 512
+  batch_size: 32
+  epochs: 60
+  patience: 12
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  dropout: 0.2
+  label_smoothing: 0.05
+  gradient_clip_norm: 5.0
+  warmup_epochs: 2
+  class_weight_min: 0.5
+  class_weight_max: 3.0
+  num_workers: 0
+
+bam_v2:
+  low_frequency_hz: [0.00027778, 0.1]
+  low_target_length: 8192
+  low_scales: 32
+  low_output_width: 512
+  peak_segments: 512
+  slow_length: 1024
+  branch_embedding_dim: 64
+  peak_embedding_dim: 48
+  slow_embedding_dim: 48
+  fusion_hidden_dim: 256
+  fusion_embedding_dim: 128
+  batch_size: 32
+  epochs: 50
+  patience: 10
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  dropout: 0.25
+  focal_gamma: 1.5
+  sampler_power: 0.5
+  gradient_clip_norm: 5.0
+  warmup_epochs: 2
+  num_workers: 0
+  split_search_iterations: 4096
+  bootstrap_iterations: 10000
+
+xgb:
+  n_estimators: 1500
+  max_depth: 6
+  learning_rate: 0.05
+  subsample: 0.85
+  colsample_bytree: 0.85
+  reg_lambda: 1.0
+  min_child_weight: 1.0
+  early_stopping_rounds: 50
+
+hard_timeout_hours: 8
+stall_minutes: 20
+

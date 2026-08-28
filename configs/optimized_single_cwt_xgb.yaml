@@ -1,0 +1,66 @@
+sample_rate_hz: 20.0
+samples_per_hour: 72000
+expected_hours: 744
+expected_sensors: 38
+
+cwt:
+  target_length: 8192
+  n_scales: 64
+  output_width: 512
+  wavelet: cmor1.5-1.0
+  upper_nyquist_fraction: 0.8
+  quantile_low: 0.01
+  quantile_high: 0.99
+  cache: true
+
+split:
+  train_fraction: 0.60
+  validation_fraction: 0.20
+  test_fraction: 0.20
+  group_by: hour
+  stratified: true
+  seed: 20260828
+
+single_stacking:
+  temporal_length: 16384
+  peak_segments: 1024
+  embedding_dim: 32
+  batch_size: 32
+  epochs: 50
+  min_epochs: 12
+  patience: 8
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  dropout: 0.25
+  class_weight_min: 0.75
+  class_weight_max: 2.5
+  gradient_clip_norm: 5.0
+  num_workers: 0
+  split_search_iterations: 8192
+  validation_split_search_iterations: 4096
+  validation_split_seed: 20261828
+  oof_folds: 5
+  scaler_sample_size: 512
+  bootstrap_iterations: 10000
+  stacking_n_estimators: 1200
+  stacking_max_depth: 3
+  stacking_learning_rate: 0.03
+  stacking_subsample: 0.85
+  stacking_colsample_bytree: 0.75
+  stacking_reg_alpha: 0.1
+  stacking_reg_lambda: 2.0
+  stacking_early_stopping_rounds: 50
+
+xgb:
+  n_estimators: 1500
+  max_depth: 6
+  learning_rate: 0.05
+  subsample: 0.85
+  colsample_bytree: 0.85
+  reg_lambda: 1.0
+  min_child_weight: 1.0
+  early_stopping_rounds: 50
+
+hard_timeout_hours: 8
+stall_minutes: 20
+

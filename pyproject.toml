@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ipc-shm-anomaly"
+version = "0.1.0"
+description = "Leakage-resistant IPC-SHM Project 2 anomaly classification pipeline"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "h5py>=3.11",
+  "joblib>=1.4",
+  "matplotlib>=3.9",
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "pywavelets>=1.7",
+  "pyyaml>=6.0",
+  "scikit-learn>=1.5",
+  "scipy>=1.14",
+  "torch>=2.4",
+  "xgboost>=2.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "pytest-cov>=5.0"]
+
+[project.scripts]
+shm-anomaly = "shm_anomaly.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shm_anomaly"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+

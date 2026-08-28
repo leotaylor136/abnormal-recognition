@@ -1,0 +1,70 @@
+sample_rate_hz: 20.0
+samples_per_hour: 512
+expected_hours: 14
+expected_sensors: 7
+split:
+  train_fraction: 0.60
+  validation_fraction: 0.20
+  test_fraction: 0.20
+  group_by: hour
+  stratified: true
+  seed: 20260827
+cwt:
+  target_length: 512
+  n_scales: 12
+  output_width: 16
+cwt_three_channel:
+  output_width: 16
+  scales_per_channel: 8
+  channels:
+    - {name: low, frequency_hz: [0.04, 0.2], target_length: 64}
+    - {name: mid, frequency_hz: [0.2, 1.0], target_length: 128}
+    - {name: high, frequency_hz: [1.0, 4.0], target_length: 256}
+bam_v2:
+  low_frequency_hz: [0.04, 0.2]
+  low_target_length: 64
+  low_scales: 8
+  low_output_width: 16
+  peak_segments: 16
+  slow_length: 32
+  branch_embedding_dim: 8
+  peak_embedding_dim: 8
+  slow_embedding_dim: 8
+  fusion_hidden_dim: 32
+  fusion_embedding_dim: 16
+  batch_size: 16
+  epochs: 1
+  patience: 1
+  learning_rate: 0.001
+  dropout: 0.1
+  warmup_epochs: 1
+  split_search_iterations: 64
+  bootstrap_iterations: 10
+bam_v3:
+  token_dim: 16
+  transformer_layers: 1
+  attention_heads: 4
+  batch_size: 16
+  epochs: 1
+  min_epochs: 1
+  patience: 1
+  learning_rate: 0.001
+  dropout: 0.1
+  warmup_epochs: 1
+  qualification_accuracy: 0.0
+  qualification_outlier_recall: 0.0
+  qualification_drift_recall: 0.0
+  split_search_iterations: 64
+  validation_split_search_iterations: 64
+  validation_split_seed: 20261827
+  fusion_max_iterations: 5
+  bootstrap_iterations: 10
+xgb:
+  n_estimators: 8
+  max_depth: 2
+  learning_rate: 0.2
+  subsample: 1.0
+  colsample_bytree: 1.0
+  early_stopping_rounds: 2
+hard_timeout_hours: 1
+stall_minutes: 5
